@@ -1871,12 +1871,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let userAnswers = [];
 
     function getCustomGasUrl() {
-        try {
-            return (localStorage.getItem(CUSTOM_GAS_KEY) || '').trim();
-        } catch (e) {
-            return '';
-        }
-    }
+    return 'https://script.google.com/macros/s/AKfycbxdMCJn0pAGp0YksG0ZuU0GMGSBWQrFwdaywIFmLX0s0jPkXfzpg0vrYNMxpTynT3Jy/exec';
+}
 
     function loadLocalState() {
         try {
