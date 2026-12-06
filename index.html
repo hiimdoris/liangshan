@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
@@ -47,7 +47,7 @@
 
         /* Header Navigation */
         header {
-            background: rgba(247, 245, 240, 0.92);
+            background: rgba(247, 245, 240, 0.95);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-ink);
             padding: 14px 24px;
@@ -91,6 +91,7 @@
         .header-actions {
             display: flex;
             gap: 8px;
+            align-items: center;
         }
 
         .nav-btn {
@@ -124,7 +125,7 @@
         /* Main Container */
         main {
             flex: 1;
-            max-width: 800px;
+            max-width: 820px;
             width: 100%;
             margin: 0 auto;
             padding: 32px 20px 60px;
@@ -132,7 +133,7 @@
 
         .section {
             display: none;
-            animation: fadeIn 0.45s ease forwards;
+            animation: fadeIn 0.4s ease forwards;
         }
 
         .section.active {
@@ -140,7 +141,7 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -153,7 +154,6 @@
             text-align: center;
             box-shadow: 0 10px 30px rgba(34, 34, 34, 0.05);
             position: relative;
-            overflow: hidden;
         }
 
         .hero-card::before {
@@ -193,15 +193,17 @@
             margin: 0 auto 24px;
         }
 
-        /* Setup Box (Gender + Length) */
+        /* Setup Box */
         .setup-panel {
             background: var(--paper-bg);
             border: 1px solid var(--border-ink);
             border-radius: 8px;
             padding: 20px;
-            max-width: 500px;
+            max-width: 520px;
             margin: 0 auto 28px;
             text-align: left;
+            position: relative;
+            z-index: 2;
         }
 
         .setup-group {
@@ -276,6 +278,8 @@
             gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
         }
 
         .btn-primary {
@@ -506,13 +510,33 @@
             margin-bottom: 24px;
         }
 
+        .portrait-box {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            border: 3px solid var(--gold-accent);
+            background: var(--paper-bg);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portrait-box svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         .star-title {
             color: var(--gold-accent);
             font-family: 'Noto Serif TC', serif;
             font-weight: 700;
             font-size: 15px;
             letter-spacing: 3px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .char-name-wrap {
@@ -691,6 +715,19 @@
             color: var(--ink-gray);
         }
 
+        .sync-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+            background: rgba(43, 91, 132, 0.1);
+            color: #2B5B84;
+            font-weight: 700;
+        }
+
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -822,6 +859,26 @@
             text-align: right;
         }
 
+        /* Recent Logs Table */
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--paper-card);
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.06);
+            font-size: 13px;
+        }
+
         /* Presentation Tools Bar */
         .admin-tools {
             display: flex;
@@ -856,7 +913,7 @@
             display: none;
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(20, 20, 20, 0.65);
+            background: rgba(20, 20, 20, 0.7);
             z-index: 200;
             padding: 20px;
             overflow-y: auto;
@@ -870,13 +927,13 @@
 
         .modal-content {
             background: var(--paper-card);
-            max-width: 820px;
+            max-width: 860px;
             width: 100%;
             border-radius: 8px;
             padding: 28px;
-            margin: 30px auto;
+            margin: 24px auto;
             position: relative;
-            border: 1px solid var(--gold-accent);
+            border: 1.5px solid var(--gold-accent);
         }
 
         .modal-header {
@@ -891,55 +948,80 @@
         .close-btn {
             background: none;
             border: none;
-            font-size: 26px;
+            font-size: 28px;
             cursor: pointer;
             color: var(--ink-gray);
             line-height: 1;
+            padding: 0 6px;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
         }
 
         .gallery-item {
             background: var(--paper-bg);
             border: 1px solid var(--border-ink);
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 16px;
             cursor: pointer;
             transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
 
         .gallery-item:hover {
             border-color: var(--seal-red);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .gallery-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-accent);
+            background: #FFFDF9;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .gallery-avatar svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .gallery-item-top {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
+            gap: 8px;
             margin-bottom: 6px;
         }
 
         .gallery-item h4 {
             font-family: 'Noto Serif TC', serif;
-            font-size: 18px;
+            font-size: 19px;
         }
 
         .gallery-item .mini-badge {
             font-size: 11px;
             background: var(--seal-red);
             color: #fff;
-            padding: 2px 6px;
-            border-radius: 2px;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-weight: 700;
         }
 
         .gallery-item p {
             font-size: 13px;
             color: var(--ink-gray);
+            line-height: 1.45;
         }
 
         footer {
@@ -961,13 +1043,13 @@
 <body>
 
 <header>
-    <div class="brand" onclick="goHome()">
+    <div class="brand" id="nav-home">
         <span class="seal-badge">替天行道</span>
         <span class="brand-title">梁山現代人格圖鑑</span>
     </div>
     <div class="header-actions">
-        <button class="nav-btn accent" onclick="openStats()">聚義廳統計看板</button>
-        <button class="nav-btn" onclick="openGallery()">好漢圖鑑</button>
+        <button type="button" class="nav-btn accent" id="nav-stats">聚義廳統計看板</button>
+        <button type="button" class="nav-btn" id="nav-gallery">好漢圖鑑 (8位)</button>
     </div>
 </header>
 
@@ -986,9 +1068,9 @@
                 <div class="setup-group">
                     <label class="setup-label">第一步：請選擇你的性別<span>（用於期末報告角色分布統計）</span></label>
                     <div class="pill-group">
-                        <button type="button" class="pill-btn" id="gender-male" onclick="selectGender('male')">男性</button>
-                        <button type="button" class="pill-btn" id="gender-female" onclick="selectGender('female')">女性</button>
-                        <button type="button" class="pill-btn" id="gender-other" onclick="selectGender('other')">其他 / 不透露</button>
+                        <button type="button" class="pill-btn" data-gender="male">男性</button>
+                        <button type="button" class="pill-btn" data-gender="female">女性</button>
+                        <button type="button" class="pill-btn" data-gender="other">其他 / 不透露</button>
                     </div>
                     <div class="error-hint" id="gender-error">請先選擇性別再開始測驗喔！</div>
                 </div>
@@ -996,15 +1078,15 @@
                 <div class="setup-group">
                     <label class="setup-label">第二步：選擇題目數量</label>
                     <div class="pill-group two-cols">
-                        <button type="button" class="pill-btn active" id="mode-12" onclick="setQuizLength(12)">標準版（隨機 12 題）</button>
-                        <button type="button" class="pill-btn" id="mode-16" onclick="setQuizLength(16)">完整版（全庫 16 題）</button>
+                        <button type="button" class="pill-btn active" data-len="12">標準版（隨機 12 題）</button>
+                        <button type="button" class="pill-btn" data-len="16">完整版（全庫 16 題）</button>
                     </div>
                 </div>
             </div>
 
             <div class="btn-group">
-                <button class="btn-primary" onclick="startQuiz()">開始隨機測驗</button>
-                <button class="btn-secondary" onclick="openStats()">查看角色分布統計</button>
+                <button type="button" class="btn-primary" id="btn-start-quiz">開始隨機測驗</button>
+                <button type="button" class="btn-secondary" id="btn-intro-stats">查看角色分布統計</button>
             </div>
 
             <div class="dimension-preview">
@@ -1048,7 +1130,7 @@
             <h2 class="q-title" id="q-title">題目載入中...</h2>
             <div class="options-list" id="options-container"></div>
             <div class="quiz-footer">
-                <button class="btn-text" id="btn-prev" onclick="prevQuestion()" disabled>← 返回上一題</button>
+                <button type="button" class="btn-text" id="btn-prev" disabled>← 返回上一題</button>
                 <span style="font-size: 12px; color: var(--ink-gray);">題目與選項皆為隨機排列</span>
             </div>
         </div>
@@ -1058,6 +1140,7 @@
     <section id="sec-result" class="section">
         <div class="result-card">
             <div class="result-header">
+                <div class="portrait-box" id="res-portrait"></div>
                 <div class="star-title" id="res-star">天魁星</div>
                 <div class="char-name-wrap">
                     <h2 class="char-name" id="res-name">宋江</h2>
@@ -1099,9 +1182,9 @@
             </div>
 
             <div class="btn-group">
-                <button class="btn-primary" onclick="openStats()">查看聚義廳角色分布統計 →</button>
-                <button class="btn-secondary" onclick="goHome()">重新測驗</button>
-                <button class="btn-secondary" onclick="openGallery()">好漢圖鑑</button>
+                <button type="button" class="btn-primary" id="btn-res-stats">查看聚義廳角色分布統計 →</button>
+                <button type="button" class="btn-secondary" id="btn-res-home">重新測驗</button>
+                <button type="button" class="btn-secondary" id="btn-res-gallery">好漢圖鑑</button>
             </div>
         </div>
     </section>
@@ -1112,7 +1195,8 @@
             <div class="stats-header">
                 <div class="vertical-stamp" style="margin-bottom: 10px;">期末成果數據統整</div>
                 <h2>梁山聚義廳｜受測者角色分布統計</h2>
-                <p>即時統計受測人數、性別比例與八大梁山角色分布（資料自動儲存於本機瀏覽器，支援匯出報告數據）</p>
+                <p>所有受測紀錄皆會永久留存，重新整理或關閉網頁後再開啟仍會完整保留</p>
+                <div class="sync-status" id="sync-status-badge">資料同步狀態：連線中...</div>
             </div>
 
             <!-- 關鍵指標 KPI -->
@@ -1163,27 +1247,35 @@
                 <!-- 報告演示輔助工具 -->
                 <div class="admin-tools">
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="btn-mini" onclick="seedDemoData()">+ 灌入 40 筆課堂模擬樣本（方便簡報展示）</button>
-                        <button type="button" class="btn-mini" onclick="exportCSV()">匯出 CSV 數據表</button>
+                        <button type="button" class="btn-mini" id="btn-seed-demo">+ 灌入 20 筆模擬樣本</button>
+                        <button type="button" class="btn-mini" id="btn-export-csv">匯出 CSV 數據表</button>
                     </div>
-                    <button type="button" class="btn-mini" style="color: var(--seal-red);" onclick="resetStatsData()">清空統計歸零</button>
+                    <button type="button" class="btn-mini" style="color: var(--seal-red);" id="btn-reset-stats">清空統計歸零</button>
+                </div>
+            </div>
+
+            <!-- 最近測驗紀錄明細 -->
+            <div class="stats-block">
+                <h3><span>▍最新測驗英雄榜（即時留存紀錄）</span></h3>
+                <div class="recent-list" id="recent-records-list">
+                    <div style="font-size: 13px; color: var(--ink-gray); text-align: center; padding: 12px;">尚無測驗紀錄，快去完成第一筆測驗吧！</div>
                 </div>
             </div>
 
             <div class="btn-group">
-                <button class="btn-primary" onclick="goHome()">返回首頁再測一次</button>
-                <button class="btn-secondary" onclick="openGallery()">瀏覽好漢圖鑑</button>
+                <button type="button" class="btn-primary" id="btn-stats-home">返回首頁再測一次</button>
+                <button type="button" class="btn-secondary" id="btn-stats-gallery">瀏覽好漢圖鑑</button>
             </div>
         </div>
     </section>
 </main>
 
 <!-- 全角色圖鑑 Modal -->
-<div class="modal-overlay" id="gallery-modal" onclick="closeGalleryOutside(event)">
+<div class="modal-overlay" id="gallery-modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3 class="serif" style="font-size: 22px;">梁山現代好漢全圖鑑（點擊查看詳情）</h3>
-            <button class="close-btn" onclick="closeGallery()">&times;</button>
+            <h3 class="serif" style="font-size: 22px;">梁山現代好漢全圖鑑（點擊查看完整解析）</h3>
+            <button type="button" class="close-btn" id="btn-close-gallery">&times;</button>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
     </div>
@@ -1194,9 +1286,9 @@
 </footer>
 
 <script>
-    // 共 16 題題庫：8 題《水滸傳》原著情境 + 8 題現代校園/職場/生活情境
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. 題庫資料（8 題水滸原著情境 + 8 題現代情境）
     const questionBank = [
-        // === 《水滸傳》原著情境（8題） ===
         {
             type: "classic",
             tag: "水滸典故 · 菊花之會",
@@ -1285,8 +1377,6 @@
                 { text: "不在乎職位高低，只要給我獨立自主的空間，別派外行人來指揮我就行。", score: { loyalty: 0, impulse: 0, social: -2, rebel: 1 } }
             ]
         },
-
-        // === 現代情境（8題） ===
         {
             type: "modern",
             tag: "現代校園 · 分組危機",
@@ -1377,6 +1467,157 @@
         }
     ];
 
+    // 2. 專屬古風水墨矢量頭像（內嵌 SVG，離線與任何網站都能秒開不破圖）
+    const portraits = {
+        songjiang: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#F2ECE1"/>
+            <circle cx="60" cy="60" r="52" fill="#E6DEC8" stroke="#C5A059" stroke-width="2"/>
+            <!-- 官帽/員外巾 -->
+            <path d="M35 42 Q60 22 85 42 L82 48 L38 48 Z" fill="#222"/>
+            <rect x="42" y="30" width="36" height="14" rx="4" fill="#2B2B2B"/>
+            <!-- 臉龐 -->
+            <path d="M40 46 Q40 82 60 85 Q80 82 80 46 Z" fill="#E8C39E"/>
+            <!-- 眉眼與鬍鬚 -->
+            <path d="M46 55 Q51 52 55 55" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M65 55 Q69 52 74 55" stroke="#222" stroke-width="2" fill="none"/>
+            <circle cx="51" cy="58" r="2" fill="#222"/>
+            <circle cx="69" cy="58" r="2" fill="#222"/>
+            <path d="M52 72 Q60 76 68 72" stroke="#8C3B3B" stroke-width="2" fill="none"/>
+            <path d="M56 78 L60 89 L64 78" fill="#222"/>
+            <!-- 官袍 -->
+            <path d="M24 115 Q32 88 60 88 Q88 88 96 115 Z" fill="#B83B3B"/>
+            <path d="M48 88 L60 105 L72 88" fill="none" stroke="#F7F5F0" stroke-width="3"/>
+            <text x="92" y="28" font-family="serif" font-size="11" fill="#B83B3B" font-weight="bold">魁</text>
+        </svg>`,
+        linchong: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#EAECEF"/>
+            <circle cx="60" cy="60" r="52" fill="#DCE2E8" stroke="#2B5B84" stroke-width="2"/>
+            <!-- 戰盔與紅纓 -->
+            <path d="M56 14 L64 14 L62 26 L58 26 Z" fill="#B83B3B"/>
+            <path d="M36 45 Q60 20 84 45 Z" fill="#2B5B84"/>
+            <!-- 豹頭環眼 -->
+            <path d="M40 45 Q40 82 60 85 Q80 82 80 45 Z" fill="#E5BE9A"/>
+            <path d="M45 53 L56 56" stroke="#222" stroke-width="2.5"/>
+            <path d="M75 53 L64 56" stroke="#222" stroke-width="2.5"/>
+            <circle cx="51" cy="59" r="2.3" fill="#222"/>
+            <circle cx="69" cy="59" r="2.3" fill="#222"/>
+            <!-- 燕頷虎鬚 -->
+            <path d="M44 72 Q60 92 76 72 Q72 88 60 90 Q48 88 44 72 Z" fill="#222"/>
+            <!-- 銀甲藍袍 -->
+            <path d="M24 115 Q32 88 60 88 Q88 88 96 115 Z" fill="#2B5B84"/>
+            <line x1="92" y1="20" x2="92" y2="115" stroke="#59554E" stroke-width="3"/>
+            <polygon points="92,12 88,22 96,22" fill="#B83B3B"/>
+        </svg>`,
+        luzhishen: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#F5EFE6"/>
+            <circle cx="60" cy="60" r="52" fill="#EADBC8" stroke="#B83B3B" stroke-width="2"/>
+            <!-- 光頭與戒疤 -->
+            <circle cx="60" cy="56" r="23" fill="#E3B58F"/>
+            <circle cx="54" cy="40" r="1.3" fill="#59554E"/>
+            <circle cx="60" cy="39" r="1.3" fill="#59554E"/>
+            <circle cx="66" cy="40" r="1.3" fill="#59554E"/>
+            <!-- 濃眉大眼絡腮鬍 -->
+            <path d="M43 52 Q50 47 56 52" stroke="#222" stroke-width="3" fill="none"/>
+            <path d="M64 52 Q70 47 77 52" stroke="#222" stroke-width="3" fill="none"/>
+            <circle cx="50" cy="56" r="2.5" fill="#222"/>
+            <circle cx="70" cy="56" r="2.5" fill="#222"/>
+            <path d="M40 62 Q42 84 60 86 Q78 84 80 62 Q73 74 60 74 Q47 74 40 62 Z" fill="#222"/>
+            <!-- 僧袍與佛珠 -->
+            <path d="M22 115 Q30 85 60 85 Q90 85 98 115 Z" fill="#4A443F"/>
+            <path d="M42 86 L74 115" stroke="#C5A059" stroke-width="4" stroke-dasharray="4,3"/>
+        </svg>`,
+        wusong: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#ECEAE4"/>
+            <circle cx="60" cy="60" r="52" fill="#DFDCD2" stroke="#222" stroke-width="2"/>
+            <!-- 行者戒箍與長髮 -->
+            <path d="M36 45 Q60 22 84 45 L88 85 L32 85 Z" fill="#222"/>
+            <path d="M41 44 Q60 28 79 44 L79 78 Q60 86 41 78 Z" fill="#E3B893"/>
+            <rect x="39" y="42" width="42" height="4" fill="#C5A059"/>
+            <!-- 銳利雙眼 -->
+            <path d="M45 53 L56 56" stroke="#222" stroke-width="2.5"/>
+            <path d="M75 53 L64 56" stroke="#222" stroke-width="2.5"/>
+            <circle cx="51" cy="58" r="2.2" fill="#222"/>
+            <circle cx="69" cy="58" r="2.2" fill="#222"/>
+            <line x1="53" y1="71" x2="67" y2="71" stroke="#222" stroke-width="2"/>
+            <!-- 勁裝與戒刀 -->
+            <path d="M24 115 Q32 86 60 86 Q88 86 96 115 Z" fill="#222"/>
+            <path d="M46 86 L60 106 L74 86" fill="none" stroke="#B83B3B" stroke-width="3"/>
+        </svg>`,
+        wuyong: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#EDF2F4"/>
+            <circle cx="60" cy="60" r="52" fill="#E0E7EB" stroke="#59554E" stroke-width="2"/>
+            <!-- 綸巾道冠 -->
+            <path d="M42 26 L78 26 L82 44 L38 44 Z" fill="#2B5B84"/>
+            <rect x="55" y="28" width="10" height="12" fill="#C5A059"/>
+            <!-- 清癯文士臉 -->
+            <path d="M42 44 Q43 80 60 84 Q77 80 78 44 Z" fill="#EDD0B4"/>
+            <path d="M46 54 Q51 51 56 54" stroke="#222" stroke-width="1.8" fill="none"/>
+            <path d="M64 54 Q69 51 74 54" stroke="#222" stroke-width="1.8" fill="none"/>
+            <circle cx="51" cy="57" r="1.8" fill="#222"/>
+            <circle cx="69" cy="57" r="1.8" fill="#222"/>
+            <path d="M55 71 Q60 74 65 71" stroke="#222" stroke-width="1.5" fill="none"/>
+            <path d="M58 79 L60 93 L62 79" fill="#222"/>
+            <!-- 儒衫與羽扇 -->
+            <path d="M24 115 Q32 87 60 87 Q88 87 96 115 Z" fill="#F7F5F0" stroke="#2B5B84" stroke-width="2"/>
+            <path d="M74 115 Q82 92 98 95 Q94 112 74 115 Z" fill="#C5A059"/>
+        </svg>`,
+        likui: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#F6EAE8"/>
+            <circle cx="60" cy="60" r="52" fill="#EBD5D2" stroke="#B83B3B" stroke-width="2"/>
+            <!-- 炸毛黑髮 -->
+            <path d="M32 50 L28 32 L42 38 L50 22 L60 34 L70 22 L78 38 L92 32 L88 50 Z" fill="#1A1A1A"/>
+            <!-- 黝黑臉龐與怒目 -->
+            <circle cx="60" cy="58" r="23" fill="#7D5A44"/>
+            <path d="M44 50 L56 55" stroke="#111" stroke-width="3.5"/>
+            <path d="M76 50 L64 55" stroke="#111" stroke-width="3.5"/>
+            <circle cx="50" cy="58" r="3" fill="#FFF"/>
+            <circle cx="50" cy="58" r="1.5" fill="#111"/>
+            <circle cx="70" cy="58" r="3" fill="#FFF"/>
+            <circle cx="70" cy="58" r="1.5" fill="#111"/>
+            <path d="M50 72 Q60 66 70 72" stroke="#111" stroke-width="3" fill="none"/>
+            <!-- 雙斧 -->
+            <path d="M24 115 Q32 86 60 86 Q88 86 96 115 Z" fill="#222"/>
+            <path d="M22 72 Q14 82 22 92 L28 82 Z" fill="#888"/>
+            <path d="M98 72 Q106 82 98 92 L92 82 Z" fill="#888"/>
+        </svg>`,
+        husanniang: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#F9EFEF"/>
+            <circle cx="60" cy="60" r="52" fill="#F2DFDF" stroke="#B83B3B" stroke-width="2"/>
+            <!-- 雉雞翎與髮髻 -->
+            <path d="M46 32 Q25 12 18 22" stroke="#B83B3B" stroke-width="2.5" fill="none"/>
+            <path d="M74 32 Q95 12 102 22" stroke="#B83B3B" stroke-width="2.5" fill="none"/>
+            <circle cx="60" cy="34" r="12" fill="#222"/>
+            <rect x="44" y="36" width="32" height="5" rx="2" fill="#C5A059"/>
+            <!-- 英氣女將臉龐 -->
+            <path d="M42 42 Q43 79 60 82 Q77 79 78 42 Z" fill="#F5D5C0"/>
+            <path d="M45 53 Q51 50 56 53" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M64 53 Q69 50 75 53" stroke="#222" stroke-width="2" fill="none"/>
+            <circle cx="51" cy="57" r="2" fill="#222"/>
+            <circle cx="69" cy="57" r="2" fill="#222"/>
+            <path d="M55 70 Q60 73 65 70" stroke="#B83B3B" stroke-width="2.2" fill="none"/>
+            <!-- 紅錦戰袍 -->
+            <path d="M25 115 Q34 86 60 86 Q86 86 95 115 Z" fill="#B83B3B"/>
+            <path d="M46 86 L60 102 L74 86" fill="none" stroke="#C5A059" stroke-width="2.5"/>
+        </svg>`,
+        yanqing: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#EEF3EE"/>
+            <circle cx="60" cy="60" r="52" fill="#DFE8DF" stroke="#6B705C" stroke-width="2"/>
+            <!-- 逍遙巾與俊朗少年 -->
+            <path d="M40 38 Q60 22 80 38 L76 44 L44 44 Z" fill="#3D5A45"/>
+            <path d="M42 43 Q43 79 60 83 Q77 79 78 43 Z" fill="#F0CCA8"/>
+            <path d="M46 53 Q51 50 56 53" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M64 53 Q69 50 74 53" stroke="#222" stroke-width="2" fill="none"/>
+            <circle cx="51" cy="57" r="2" fill="#222"/>
+            <circle cx="69" cy="57" r="2" fill="#222"/>
+            <!-- 自信微笑 -->
+            <path d="M53 69 Q60 75 67 69" stroke="#8C3B3B" stroke-width="2" fill="none"/>
+            <!-- 青衫與長笛 -->
+            <path d="M24 115 Q32 87 60 87 Q88 87 96 115 Z" fill="#3D5A45"/>
+            <line x1="35" y1="106" x2="92" y2="92" stroke="#C5A059" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    // 3. 八大好漢角色設定
     const characters = [
         {
             id: "songjiang",
@@ -1492,49 +1733,92 @@
         }
     ];
 
-    const STORAGE_KEY = 'liangshan_mbti_records_v1';
+    // 4. 雙層永久儲存系統（雲端共享 KV API + LocalStorage 備援）
+    // 確保所有人做過測驗後，重新整理或關閉網頁再開啟都能完整保留所有人的紀錄
+    const LOCAL_KEY = 'liangshan_mbti_records_v2';
+    const CLOUD_BUCKET = 'liangshan_shuihu_mbti_2026_class_report';
+    const CLOUD_URL = `https://kvdb.io/A2x9kLpQ7mR4vN8w/${CLOUD_BUCKET}`;
+
+    let cachedRecords = [];
     let selectedGender = null;
     let selectedQuizLength = 12;
     let activeQuestions = [];
     let currentQ = 0;
     let userAnswers = [];
 
-    // 讀取本機統計紀錄
-    function getRecords() {
+    function loadLocalRecords() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(LOCAL_KEY);
             return raw ? JSON.parse(raw) : [];
         } catch (e) {
             return [];
         }
     }
 
-    function saveRecord(gender, charId) {
+    function saveLocalRecords(list) {
         try {
-            const records = getRecords();
-            records.push({
-                gender: gender,
-                charId: charId,
-                timestamp: new Date().toISOString()
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+        } catch (e) {}
+    }
+
+    async function syncRecordsFromStorage() {
+        const localData = loadLocalRecords();
+        cachedRecords = localData;
+        const badge = document.getElementById('sync-status-badge');
+
+        try {
+            const res = await fetch(CLOUD_URL, { method: 'GET', cache: 'no-store' });
+            if (res.ok) {
+                const cloudData = await res.json();
+                if (Array.isArray(cloudData)) {
+                    // 合併雲端與本地資料（以 id 去重）
+                    const map = new Map();
+                    [...cloudData, ...localData].forEach(item => {
+                        const key = item.id || `${item.timestamp}_${item.charId}_${item.gender}`;
+                        map.set(key, item);
+                    });
+                    cachedRecords = Array.from(map.values());
+                    saveLocalRecords(cachedRecords);
+                    if (badge) badge.innerText = `雲端＋本機雙重永久同步完成（共 ${cachedRecords.length} 筆）`;
+                    return cachedRecords;
+                }
+            }
+        } catch (err) {
+            // 若處於離線狀態，自動使用本機永久儲存
+        }
+
+        if (badge) badge.innerText = `本機永久儲存已啟用（重開網頁資料不遺失，共 ${cachedRecords.length} 筆）`;
+        return cachedRecords;
+    }
+
+    async function appendAndPersistRecord(gender, charId) {
+        await syncRecordsFromStorage();
+        const newRec = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            gender: gender,
+            charId: charId,
+            timestamp: new Date().toLocaleString('zh-TW', { hour12: false })
+        };
+        cachedRecords.push(newRec);
+        saveLocalRecords(cachedRecords);
+
+        try {
+            await fetch(CLOUD_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cachedRecords)
             });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-        } catch (e) {
-            console.warn('Storage unavailable', e);
+        } catch (err) {
+            // 離線時已安全寫入 localStorage
         }
     }
 
-    function selectGender(g) {
-        selectedGender = g;
-        ['male', 'female', 'other'].forEach(item => {
-            document.getElementById(`gender-${item}`).classList.toggle('active', item === g);
-        });
-        document.getElementById('gender-error').style.display = 'none';
-    }
-
-    function setQuizLength(len) {
-        selectedQuizLength = len;
-        document.getElementById('mode-12').classList.toggle('active', len === 12);
-        document.getElementById('mode-16').classList.toggle('active', len === 16);
+    // 5. 畫面切換與輔助函數
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function shuffleArray(arr) {
@@ -1546,22 +1830,49 @@
         return copy;
     }
 
-    function showSection(id) {
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    // 6. 綁定所有按鈕事件（確保 100% 穩定可點擊）
+    document.getElementById('nav-home').addEventListener('click', () => showSection('sec-intro'));
+    document.getElementById('btn-res-home').addEventListener('click', () => showSection('sec-intro'));
+    document.getElementById('btn-stats-home').addEventListener('click', () => showSection('sec-intro'));
 
-    function goHome() {
-        showSection('sec-intro');
-    }
+    document.getElementById('nav-stats').addEventListener('click', openStats);
+    document.getElementById('btn-intro-stats').addEventListener('click', openStats);
+    document.getElementById('btn-res-stats').addEventListener('click', openStats);
 
-    function startQuiz() {
+    document.getElementById('nav-gallery').addEventListener('click', openGallery);
+    document.getElementById('btn-res-gallery').addEventListener('click', openGallery);
+    document.getElementById('btn-stats-gallery').addEventListener('click', openGallery);
+    document.getElementById('btn-close-gallery').addEventListener('click', closeGallery);
+
+    document.getElementById('gallery-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeGallery();
+    });
+
+    // 性別選項按鈕
+    document.querySelectorAll('[data-gender]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            selectedGender = this.getAttribute('data-gender');
+            document.querySelectorAll('[data-gender]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('gender-error').style.display = 'none';
+        });
+    });
+
+    // 題數選項按鈕
+    document.querySelectorAll('[data-len]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            selectedQuizLength = parseInt(this.getAttribute('data-len'), 10);
+            document.querySelectorAll('[data-len]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // 開始測驗
+    document.getElementById('btn-start-quiz').addEventListener('click', function() {
         if (!selectedGender) {
             document.getElementById('gender-error').style.display = 'block';
             return;
         }
-
         currentQ = 0;
         userAnswers = [];
 
@@ -1580,7 +1891,15 @@
 
         renderQuestion();
         showSection('sec-quiz');
-    }
+    });
+
+    // 上一題
+    document.getElementById('btn-prev').addEventListener('click', function() {
+        if (currentQ > 0) {
+            currentQ--;
+            renderQuestion();
+        }
+    });
 
     function renderQuestion() {
         const q = activeQuestions[currentQ];
@@ -1608,39 +1927,31 @@
 
         q.options.forEach((opt, idx) => {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = 'option-btn';
             if (userAnswers[currentQ] && userAnswers[currentQ].selectedIdx === idx) {
                 btn.classList.add('selected');
             }
             btn.innerHTML = `<span class="option-letter">${letters[idx]}.</span><span>${opt.text}</span>`;
-            btn.onclick = () => selectOption(idx);
+            btn.addEventListener('click', () => {
+                userAnswers[currentQ] = {
+                    selectedIdx: idx,
+                    score: q.options[idx].score
+                };
+                if (currentQ < activeQuestions.length - 1) {
+                    currentQ++;
+                    renderQuestion();
+                } else {
+                    finishQuiz();
+                }
+            });
             container.appendChild(btn);
         });
 
         document.getElementById('btn-prev').disabled = (currentQ === 0);
     }
 
-    function selectOption(optIdx) {
-        userAnswers[currentQ] = {
-            selectedIdx: optIdx,
-            score: activeQuestions[currentQ].options[optIdx].score
-        };
-        if (currentQ < activeQuestions.length - 1) {
-            currentQ++;
-            renderQuestion();
-        } else {
-            calculateResult();
-        }
-    }
-
-    function prevQuestion() {
-        if (currentQ > 0) {
-            currentQ--;
-            renderQuestion();
-        }
-    }
-
-    function calculateResult() {
+    async function finishQuiz() {
         const totalScore = { loyalty: 0, impulse: 0, social: 0, rebel: 0 };
         userAnswers.forEach(ans => {
             totalScore.loyalty += ans.score.loyalty;
@@ -1673,13 +1984,14 @@
             }
         });
 
-        // 寫入統計紀錄
-        saveRecord(selectedGender || 'other', bestChar.id);
+        // 永久儲存本次受測紀錄
+        await appendAndPersistRecord(selectedGender || 'other', bestChar.id);
 
         displayCharacter(bestChar, normScore);
     }
 
     function displayCharacter(char, scoreObj) {
+        document.getElementById('res-portrait').innerHTML = portraits[char.id] || '';
         document.getElementById('res-star').innerText = char.star;
         document.getElementById('res-name').innerText = char.name;
         document.getElementById('res-nickname').innerText = char.nickname;
@@ -1722,14 +2034,15 @@
         showSection('sec-result');
     }
 
-    // === 統整統計頁面邏輯 ===
-    function openStats() {
-        renderStats();
+    // 7. 統計看板邏輯
+    async function openStats() {
         showSection('sec-stats');
+        await syncRecordsFromStorage();
+        renderStats();
     }
 
     function renderStats() {
-        const records = getRecords();
+        const records = cachedRecords;
         const total = records.length;
         document.getElementById('stat-total').innerText = total;
 
@@ -1752,7 +2065,6 @@
             }
         });
 
-        // 性別比例條
         const mPct = total ? Math.round((maleCount / total) * 100) : 0;
         const fPct = total ? Math.round((femaleCount / total) * 100) : 0;
         const oPct = total ? Math.max(0, 100 - mPct - fPct) : 0;
@@ -1765,11 +2077,9 @@
         document.getElementById('g-text-female').innerText = `${femaleCount} 人 (${fPct}%)`;
         document.getElementById('g-text-other').innerText = `${otherCount} 人 (${oPct}%)`;
 
-        // 排序角色分布
         const sortedChars = Object.values(charStats).sort((a, b) => b.total - a.total);
         const maxVal = sortedChars.length > 0 ? Math.max(sortedChars[0].total, 1) : 1;
 
-        // 計算冠軍 KPI
         if (total === 0) {
             document.getElementById('stat-top-char').innerText = '尚無資料';
             document.getElementById('stat-top-male').innerText = '尚無資料';
@@ -1810,10 +2120,30 @@
             `;
             container.appendChild(row);
         });
+
+        // 渲染最新測驗紀錄列表
+        const recentBox = document.getElementById('recent-records-list');
+        if (records.length === 0) {
+            recentBox.innerHTML = '<div style="font-size: 13px; color: var(--ink-gray); text-align: center; padding: 12px;">尚無測驗紀錄，快去完成第一筆測驗吧！</div>';
+        } else {
+            const genderLabel = { male: '男性', female: '女性', other: '其他/不透露' };
+            const charLabel = {};
+            characters.forEach(c => charLabel[c.id] = `${c.name}（${c.nickname}）`);
+            recentBox.innerHTML = '';
+            [...records].reverse().slice(0, 15).forEach((r, idx) => {
+                const div = document.createElement('div');
+                div.className = 'recent-item';
+                div.innerHTML = `
+                    <span><strong>#${records.length - idx}</strong> ｜ ${genderLabel[r.gender] || '其他'} → <strong style="color: var(--seal-red);">${charLabel[r.charId] || r.charId}</strong></span>
+                    <span style="color: var(--ink-gray); font-size: 12px;">${r.timestamp || ''}</span>
+                `;
+                recentBox.appendChild(div);
+            });
+        }
     }
 
-    // 灌入 40 筆模擬課堂數據（方便期末報告簡報展示圖表效果）
-    function seedDemoData() {
+    // 演示輔助按鈕
+    document.getElementById('btn-seed-demo').addEventListener('click', async function() {
         const sampleWeights = [
             { gender: 'female', charId: 'husanniang' },
             { gender: 'female', charId: 'yanqing' },
@@ -1828,29 +2158,43 @@
             { gender: 'male', charId: 'likui' },
             { gender: 'other', charId: 'yanqing' }
         ];
-        const records = getRecords();
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 20; i++) {
             const pick = sampleWeights[Math.floor(Math.random() * sampleWeights.length)];
-            records.push({
+            cachedRecords.push({
+                id: `demo_${Date.now()}_${i}`,
                 gender: pick.gender,
                 charId: pick.charId,
-                timestamp: new Date().toISOString()
+                timestamp: new Date().toLocaleString('zh-TW', { hour12: false })
             });
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        saveLocalRecords(cachedRecords);
+        try {
+            await fetch(CLOUD_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cachedRecords)
+            });
+        } catch (e) {}
         renderStats();
-    }
+    });
 
-    function resetStatsData() {
+    document.getElementById('btn-reset-stats').addEventListener('click', async function() {
         if (confirm('確定要清空所有累積的受測統計紀錄並歸零嗎？')) {
-            localStorage.removeItem(STORAGE_KEY);
+            cachedRecords = [];
+            saveLocalRecords([]);
+            try {
+                await fetch(CLOUD_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify([])
+                });
+            } catch (e) {}
             renderStats();
         }
-    }
+    });
 
-    function exportCSV() {
-        const records = getRecords();
-        if (records.length === 0) {
+    document.getElementById('btn-export-csv').addEventListener('click', function() {
+        if (cachedRecords.length === 0) {
             alert('目前尚無受測資料可匯出！');
             return;
         }
@@ -1858,11 +2202,9 @@
         const charMap = {};
         characters.forEach(c => charMap[c.id] = `${c.name}（${c.nickname}）`);
 
-        let csv = '﻿編號,性別,配對梁山角色,測驗時間
-';
-        records.forEach((r, idx) => {
-            csv += `${idx + 1},${genderMap[r.gender] || r.gender},${charMap[r.charId] || r.charId},${r.timestamp}
-`;
+        let csv = '\\uFEFF編號,性別,配對梁山角色,測驗時間\\n';
+        cachedRecords.forEach((r, idx) => {
+            csv += `${idx + 1},${genderMap[r.gender] || r.gender},${charMap[r.charId] || r.charId},"${r.timestamp || ''}"\\n`;
         });
 
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1870,34 +2212,33 @@
         const a = document.createElement('a');
         a.href = url;
         a.download = '水滸傳MBTI角色分布統計.csv';
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
-    }
+    });
 
-    // === 圖鑑 Modal ===
-    function initGallery() {
+    // 8. 好漢圖鑑 Modal（含古風插畫頭像）
+    function openGallery() {
         const grid = document.getElementById('gallery-grid');
         grid.innerHTML = '';
         characters.forEach(char => {
             const item = document.createElement('div');
             item.className = 'gallery-item';
             item.innerHTML = `
+                <div class="gallery-avatar">${portraits[char.id] || ''}</div>
                 <div class="gallery-item-top">
                     <h4>${char.name}</h4>
                     <span class="mini-badge">${char.nickname}</span>
                 </div>
                 <p>${char.modernTitle.replace('現代轉譯：', '')}</p>
             `;
-            item.onclick = () => {
+            item.addEventListener('click', () => {
                 closeGallery();
                 displayCharacter(char, null);
-            };
+            });
             grid.appendChild(item);
         });
-    }
-
-    function openGallery() {
-        initGallery();
         document.getElementById('gallery-modal').classList.add('open');
     }
 
@@ -1905,12 +2246,16 @@
         document.getElementById('gallery-modal').classList.remove('open');
     }
 
-    function closeGalleryOutside(e) {
-        if (e.target.id === 'gallery-modal') {
-            closeGallery();
-        }
-    }
+    // 啟動時預先同步過往留存資料
+    syncRecordsFromStorage();
+});
 </script>
 
 </body>
 </html>
+"""
+
+with open("modern_liangshan_mbti_v4.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("v4 HTML generated successfully.")
